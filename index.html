@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hussnain ❤️ Afra</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow:hidden;
+background:url('NATURE.jpg') center/cover no-repeat fixed;
+}
+
+/* DARK OVERLAY */
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.45);
+z-index:0;
+}
+
+/* MAIN CARD */
+.container{
+position:relative;
+z-index:10;
+width:95%;
+max-width:650px;
+padding:20px;
+border-radius:25px;
+background:rgba(255,255,255,.10);
+backdrop-filter:blur(6px);
+border:1px solid rgba(255,255,255,.2);
+text-align:center;
+}
+
+/* NAME STYLE */
+.couple{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.name1,.name2{
+font-family:'Allura',cursive;
+font-size:80px;
+text-shadow:0 0 20px;
+}
+
+.name1{color:#6fd8ff;}
+.name2{color:#ff6ed8;}
+
+.heart{
+font-size:50px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+/* MESSAGE */
+.message{
+margin-top:15px;
+color:#fff;
+font-size:18px;
+line-height:1.5;
+}
+
+.highlight{
+color:#00ffd5;
+font-weight:bold;
+}
+
+/* PAYMENT BUTTONS */
+.payment-grid{
+margin-top:20px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.payment{
+background:rgba(255,255,255,.15);
+border-radius:15px;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:.3s;
+}
+
+.payment:hover{
+transform:translateY(-5px);
+background:rgba(255,255,255,.25);
+}
+
+.payment img{
+max-width:80%;
+max-height:40px;
+object-fit:contain;
+}
+
+/* BUTTON */
+.btn{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+border-radius:50px;
+background:#ffd700;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.popup-box{
+background:#fff;
+padding:20px;
+border-radius:15px;
+text-align:center;
+width:80%;
+max-width:300px;
+animation:pop .3s ease;
+}
+
+.popup-box h2{
+color:#ff2d55;
+}
+
+.popup-box button{
+margin-top:15px;
+padding:10px 15px;
+border:none;
+border-radius:20px;
+background:#ffd700;
+cursor:pointer;
+}
+
+.hidden{
+display:none;
+}
+
+@keyframes pop{
+from{transform:scale(0.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+/* FLOAT HEARTS */
+.float-heart{
+position:fixed;
+font-size:20px;
+pointer-events:none;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+.name1,.name2{font-size:50px;}
+.payment-grid{gap:6px;}
+.btn{width:100%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<div class="container">
+
+<div class="couple">
+<span class="name1">Hussnain</span>
+<span class="heart">❤️</span>
+<span class="name2">Afra</span>
+</div>
+
+<div class="message">
+Apni Khushi k Sath <br>
+<span class="highlight">Shagan Transfer Kr Dyn 😂💸</span><br>
+JazzCash • EasyPaisa • UPaisa
+</div>
+
+<div class="payment-grid">
+
+<div class="payment" onclick="pay('JazzCash')">
+<img src="jazzcash.png">
+</div>
+
+<div class="payment" onclick="pay('EasyPaisa')">
+<img src="easypaisa.png">
+</div>
+
+<div class="payment" onclick="pay('UPaisa')">
+<img src="upaisa.png">
+</div>
+
+</div>
+
+<button class="btn" id="runBtn">Click If You Are Kanjoos 😜</button>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup hidden">
+  <div class="popup-box">
+    <h2>😂 Oye Kanjoos!</h2>
+    <p>Shagan dena zaroori hai 😜💸</p>
+    <button onclick="closePopup()">Ok 😂</button>
+  </div>
+</div>
+
+<script>
+
+// MUSIC FIX (autoplay fallback)
+const music = document.getElementById("bgMusic");
+
+function startMusic(){
+  music.play();
+}
+
+// Try autoplay (may fail silently)
+window.addEventListener("load", () => {
+  const playPromise = music.play();
+
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      console.log("Autoplay blocked, waiting for user click...");
+      document.body.addEventListener("click", startMusic, { once: true });
+    });
+  }
+});
+
+// PAYMENT ALERT
+function pay(name){
+alert("Mubarak ho! Ab " + name + " par shagan bhejo 😂💸");
+}
+
+// MOVING BUTTON
+const btn=document.getElementById("runBtn");
+
+btn.addEventListener("mouseenter",()=>{
+const x=Math.random()*120-60;
+const y=Math.random()*80-40;
+btn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+// POPUP
+btn.addEventListener("click",()=>{
+document.getElementById("popup").classList.remove("hidden");
+});
+
+function closePopup(){
+document.getElementById("popup").classList.add("hidden");
+}
+
+// FLOAT HEARTS
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="float-heart";
+heart.innerHTML=["💖","💕","💗","💘"][Math.floor(Math.random()*4)];
+heart.style.left=Math.random()*100+"vw";
+heart.style.bottom="-20px";
+heart.style.animationDuration=(Math.random()*4+4)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),8000);
+},500);
+
+</script>
+
+</body>
+</html>
